@@ -1,0 +1,141 @@
+/* 로그인 없는 댓글 폼 (_includes/comments-providers/email-form.html) */
+
+.mail-comment {
+  margin-top: 1em;
+}
+
+.mail-comment__form {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9em;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.mail-comment__avatar {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background-color: #c4c9cc;
+  color: #fff;
+  font-size: 1.4em;
+  font-weight: bold;
+  line-height: 48px;
+  text-align: center;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.mail-comment__avatar svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.mail-comment__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mail-comment__form .mail-comment__message {
+  display: block;
+  width: 100%;
+  min-height: 3.6em;
+  max-height: 24em;
+  margin: 0;
+  padding: 0.7em 0.9em;
+  border: 2px solid #dde3e6;
+  border-radius: 10px;
+  box-shadow: none;
+  font-size: 0.85em;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.mail-comment__form .mail-comment__message:focus,
+.mail-comment__form .mail-comment__name:focus {
+  border-color: #7a8288;
+  outline: none;
+  box-shadow: none;
+}
+
+.mail-comment__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: 0.6em;
+}
+
+.mail-comment__form .mail-comment__name {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: 18em;
+  margin: 0;
+  padding: 0.45em 0.7em;
+  border: 1px solid #dde3e6;
+  border-radius: 6px;
+  box-shadow: none;
+  font-size: 0.8em;
+}
+
+.mail-comment__form .mail-comment__submit {
+  flex: 0 0 auto;
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+}
+
+.mail-comment__form .mail-comment__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.mail-comment__notice {
+  margin: 0.6em 0 0;
+  font-size: 0.8em;
+}
+
+.mail-comment__notice--success {
+  color: #2f855a;
+}
+
+.mail-comment__notice--error {
+  color: #c53030;
+}
+
+.mail-comment__sr,
+.mail-comment__form .mail-comment__honey {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .mail-comment__avatar {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    font-size: 1.1em;
+  }
+
+  .mail-comment__footer {
+    flex-wrap: wrap;
+  }
+
+  .mail-comment__form .mail-comment__name {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .mail-comment__form .mail-comment__submit {
+    margin-left: 0;
+    width: 100%;
+  }
+}

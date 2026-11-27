@@ -30,9 +30,12 @@ masthead_title           : # overrides the website title displayed in the masthe
 words_per_minute         : 200
 # 
 comments:
-  provider               : "disqus" # false (default), "disqus", "discourse", "facebook", "staticman", "staticman_v2", "utterances", "custom"
-  disqus:
-    shortname            : "ksrae.disqus.com" # https://help.disqus.com/customer/portal/articles/466208-what-s-a-shortname-
+  provider               : "custom" # false (default), "disqus", "discourse", "facebook", "staticman", "staticman_v2", "utterances", "custom"
+  # "custom" = 로그인 없는 댓글 폼. 댓글은 저장되지 않고 이메일로 전송됨 (_includes/comments-providers/email-form.html)
+  email_form:
+    # FormSubmit(https://formsubmit.co) 활성화 메일과 함께 받은 랜덤 문자열을 넣으면
+    # 페이지 소스에 이메일 주소가 노출되지 않습니다. 비워두면 author.email 로 전송됩니다.
+    formsubmit_id        :
   discourse:
     server               : # https://meta.discourse.org/t/embedding-discourse-comments-via-javascript/31963 , e.g.: meta.discourse.org
   facebook:

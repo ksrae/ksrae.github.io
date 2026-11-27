@@ -1,0 +1,28 @@
+{% comment %}
+  로그인 없는 댓글 폼. 작성된 댓글은 저장/공개되지 않고 FormSubmit을 통해 블로그 주인 이메일로 전송된다.
+  - 전송 대상: _config.yml 의 comments.email_form.formsubmit_id (없으면 author.email)
+  - 이름은 방문자 브라우저 localStorage 에 저장되어 다음 작성 시 자동으로 채워진다.
+  - 동작 스크립트: /assets/js/mail-comment.js, 스타일: /assets/css/mail-comment.css
+{% endcomment %}
+{% assign mail_comment_target = site.comments.email_form.formsubmit_id | default: site.author.email %}
+<link rel="stylesheet" href="{{ '/assets/css/mail-comment.css' | relative_url }}">
+<h4 class="page__comments-title">{{ site.data.ui-text[site.locale].comments_label | default: "Leave a Comment" }}</h4>
+<section class="mail-comment">
+  <form id="mail-comment-form" class="mail-comment__form" novalidate
+        data-endpoint="https://formsubmit.co/ajax/{{ mail_comment_target }}"
+        data-page-title="{{ page.title | strip_html | escape }}">
+    <div class="mail-comment__avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg></div>
+    <div class="mail-comment__body">
+      <label class="mail-comment__sr" for="mail-comment-message">{{ site.data.ui-text[site.locale].comment_form_comment_label | default: "Comment" }}</label>
+      <textarea id="mail-comment-message" class="mail-comment__message" name="message" rows="3" maxlength="3000" placeholder="댓글을 남겨주세요..." required></textarea>
+      <div class="mail-comment__footer">
+        <label class="mail-comment__sr" for="mail-comment-name">{{ site.data.ui-text[site.locale].comment_form_name_label | default: "Name" }}</label>
+        <input id="mail-comment-name" class="mail-comment__name" name="name" type="text" maxlength="40" placeholder="이름" autocomplete="nickname" required>
+        <input class="mail-comment__honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn btn--primary mail-comment__submit">{{ site.data.ui-text[site.locale].comment_btn_submit | default: "Submit Comment" }}</button>
+      </div>
+      <p class="mail-comment__notice" role="status" aria-live="polite" hidden></p>
+    </div>
+  </form>
+</section>
+<script src="{{ '/assets/js/mail-comment.js' | relative_url }}" defer></script>
