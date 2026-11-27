@@ -26,7 +26,8 @@
   --b-on-accent: #ffffff;
   --b-code-bg: #1f1f1f;
   --b-code-border: #1f1f1f;
-  --b-code-shadow: #d2d2d2;
+  --b-code-shadow: #c88f80;
+  --b-line: #cfcfcf;
   --b-footer-bg: #2e2e2e;
   --b-footer-text: #bdbdbd;
   --b-footer-strong: #ffffff;
@@ -58,7 +59,8 @@
   --b-on-accent: #131313;
   --b-code-bg: #0b0b0b;
   --b-code-border: #2b2b2b;
-  --b-code-shadow: #2f2f2f;
+  --b-code-shadow: #6c483e;
+  --b-line: #3a3a3a;
   --b-footer-bg: #0b0b0b;
   --b-footer-text: #999999;
   --b-footer-strong: #d6d6d6;
@@ -87,7 +89,8 @@
     --b-on-accent: #131313;
     --b-code-bg: #0b0b0b;
     --b-code-border: #2b2b2b;
-    --b-code-shadow: #2f2f2f;
+    --b-code-shadow: #6c483e;
+    --b-line: #3a3a3a;
     --b-footer-bg: #0b0b0b;
     --b-footer-text: #999999;
     --b-footer-strong: #d6d6d6;
@@ -301,53 +304,62 @@ div.highlighter-rouge, figure.highlight {
 div.highlighter-rouge > pre, div.highlighter-rouge pre.highlight { padding: 1.2em 1.4em; }
 div.highlighter-rouge pre, div.highlighter-rouge code { font-family: var(--b-mono); }
 
-.page__inner-wrap > footer.page__meta { margin-top: 2.5rem; padding-top: 1rem; border-top: 2px solid var(--b-ink); }
-.page__taxonomy strong, .page__date strong { color: var(--b-ink); font-weight: 400; }
-.page__taxonomy-item, .page__taxonomy-item:visited { padding: 0.25rem 0.6rem; border: 1.5px solid var(--b-ink); border-radius: 0; color: var(--b-ink); }
-.page__taxonomy-item:hover { background: var(--b-ink); color: var(--b-on-ink); }
-.page__share { border-top: 0; }
-.page__share-title, .page__related-title, .page__comments-title { color: var(--b-ink); font-family: var(--b-mono); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; }
-.page__share .btn { margin-right: 0.4rem; padding: 0.45rem 0.9rem; border: 1.5px solid var(--b-ink); border-radius: 0; background: transparent; color: var(--b-ink); font-family: var(--b-mono); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
-.page__share .btn:hover { background: var(--b-ink); color: var(--b-on-ink); }
+/* Post footer (tags, date, share, prev/next, comments, related): flat and quiet.
+   One muted label column, plain text links, hairline separators, no boxes. */
+.page__inner-wrap > footer.page__meta { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--b-hair); }
+.page__inner-wrap > footer.page__meta p { margin: 0 0 0.45rem; }
+.page__taxonomy strong, .page__date strong, .page__share-title { display: inline-block; min-width: 7.5rem; margin: 0; color: var(--b-muted); font-weight: 400; }
+.page__taxonomy-item, .page__taxonomy-item:visited { display: inline; margin: 0 0.9rem 0 0; padding: 0; border: 0; border-radius: 0; color: var(--b-ink); text-decoration: none; }
+.page__taxonomy-item:hover { background: none; color: var(--b-accent); text-decoration: none; }
+.page__date time { color: var(--b-ink); }
+.page__share { display: flex; flex-wrap: wrap; align-items: baseline; margin-top: 0; padding-top: 0; border-top: 0; }
+.page__share-title { margin-right: 1ch; }
+.page__share-title, .page__related-title, .page__comments-title { color: var(--b-muted); font-family: var(--b-mono); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
+.page__share .btn, .page__share .btn:visited { margin: 0 0.9rem 0 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--b-ink); font-family: var(--b-mono); font-size: 0.72rem; font-weight: 400; line-height: 1.6; letter-spacing: 0.1em; text-transform: uppercase; }
+.page__share .btn:hover { background: none; color: var(--b-accent); }
 
-.page__share + .pagination { display: flex; border-top: 3px solid var(--b-ink); }
+.page__share + .pagination { display: flex; gap: 2rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--b-hair); }
 .pagination--pager {
   float: none;
   flex: 1 1 0;
   width: auto;
   margin-left: 0 !important;
-  padding: 1.1rem 1.2rem 1.2rem;
+  padding: 0;
   border: 0;
   border-radius: 0 !important;
-  color: var(--b-accent);
+  background: none;
+  color: var(--b-muted);
   font-size: 0.68rem;
   font-weight: 400;
   letter-spacing: 0.14em;
   text-align: left;
   text-transform: uppercase;
 }
-.pagination--pager:visited { color: var(--b-accent); }
-.pagination--pager + .pagination--pager { border-left: 1px solid var(--b-ink); text-align: right; }
-.pagination--pager::after { content: attr(title); display: block; margin-top: 0.35rem; color: var(--b-ink); font-family: var(--b-display); font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; text-transform: none; }
-.pagination--pager:hover { background: var(--b-tint); color: var(--b-accent); }
+.pagination--pager:visited { color: var(--b-muted); }
+.pagination--pager + .pagination--pager { text-align: right; }
+.pagination--pager::after { content: attr(title); display: block; margin-top: 0.3rem; color: var(--b-ink); font-family: var(--b-display); font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; text-transform: none; }
+.pagination--pager:hover { background: none; color: var(--b-muted); }
+.pagination--pager:hover::after { color: var(--b-accent); }
+.pagination--pager.disabled { visibility: hidden; }
 
 /* Comment form: prefixed with .page__comments so it beats mail-comment.css, which loads later. */
-.page__comments-title { border-top: 3px solid var(--b-ink); }
-.page__comments .mail-comment__avatar { border-radius: 0; background-color: var(--b-ink); color: var(--b-on-ink); }
+.page__comments-title { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--b-hair); }
+/* The script tints the avatar per name; keep it neutral here. */
+.page__comments .mail-comment__avatar { border-radius: 0; background-color: var(--b-tint) !important; color: var(--b-muted); }
 .page__comments .mail-comment__form .mail-comment__message,
-.page__comments .mail-comment__form .mail-comment__name { border: 2px solid var(--b-ink); border-radius: 0; background: var(--b-paper); color: var(--b-ink); font-family: var(--b-sans); }
+.page__comments .mail-comment__form .mail-comment__name { border: 1px solid var(--b-line); border-radius: 0; background: var(--b-paper); color: var(--b-ink); font-family: var(--b-sans); }
 .page__comments .mail-comment__form .mail-comment__message::placeholder,
 .page__comments .mail-comment__form .mail-comment__name::placeholder { color: var(--b-muted); opacity: 1; }
 .page__comments .mail-comment__form .mail-comment__message:focus,
-.page__comments .mail-comment__form .mail-comment__name:focus { border-color: var(--b-accent); }
+.page__comments .mail-comment__form .mail-comment__name:focus { border-color: var(--b-ink); }
 .page__comments .mail-comment__notice--success { color: var(--b-success); }
 .page__comments .mail-comment__notice--error { color: var(--b-error); }
 .btn--primary, .btn--primary:visited { border-radius: 0; background: var(--b-ink); color: var(--b-on-ink); font-family: var(--b-mono); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; }
 .btn--primary:hover { background: var(--b-accent); color: var(--b-on-accent); }
 
-.page__related { border-top: 3px solid var(--b-ink); }
-.grid__item .archive__item { padding-top: 0.6rem; border-top: 1px solid var(--b-ink); }
-.grid__item .archive__item-title { margin-top: 0; font-size: 1.02rem; line-height: 1.2; }
+.page__related { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--b-hair); }
+.grid__item .archive__item { padding-top: 0; border-top: 0; }
+.grid__item .archive__item-title { margin-top: 0; font-size: 1.02rem; line-height: 1.25; }
 .grid__item .page__meta { color: var(--b-muted); font-size: 0.6rem; }
 .grid__item .archive__item-excerpt { color: var(--b-muted); font-size: 0.8rem; }
 
@@ -414,8 +426,10 @@ table.blogcalendar td a:hover { background: var(--b-accent); color: var(--b-on-a
   .page__content h2 { font-size: 1.4rem; }
   /* The theme hides share-button labels on phones expecting icons, but no icon font is loaded: keep the labels. */
   .page__share .btn span { position: static; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; }
-  .page__share + .pagination { flex-direction: column; }
-  .pagination--pager + .pagination--pager { border-left: 0; border-top: 1px solid var(--b-ink); text-align: left; }
+  .page__share + .pagination { flex-direction: column; gap: 1.2rem; }
+  .pagination--pager + .pagination--pager { text-align: left; }
+  .pagination--pager.disabled { display: none; }
+  .page__taxonomy strong, .page__date strong, .page__share-title { min-width: 6.5rem; }
   #main > .archive:first-child > .page__title { font-size: 1.9rem; }
   .posts-list h3 { gap: 0.8rem; font-size: 1.05rem; }
   .taxonomy__section .archive__subtitle { font-size: 1.3rem; }
