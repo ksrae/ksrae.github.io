@@ -38,7 +38,12 @@ layout: default
 <br /></p>{%- endcapture -%}
         {%- capture ko_para -%}<p>{{ ko_anchor }}</p>{%- endcapture -%}
         {%- assign post_body = post_body | replace: ko_para_br, "" | replace: ko_para, "" | replace: '<h2 id="link">Link</h2>', "" -%}
-      {%- endif %}
+      {%- endif -%}
+      {%- comment -%} A markdown "---" right before a "##" heading would stack a second line on the heading's own rule: drop it. {%- endcomment -%}
+      {%- capture hr_before_h2 -%}<hr />
+
+<h2{%- endcapture -%}
+      {%- assign post_body = post_body | replace: hr_before_h2, "<h2" %}
 
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
