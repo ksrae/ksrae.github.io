@@ -327,7 +327,7 @@ div.highlighter-rouge pre, div.highlighter-rouge code { font-family: var(--b-mon
 .page__share .btn span { position: static; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; }
 .page__related-title, .page__comments-title { color: var(--b-ink); font-family: var(--b-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
 
-.page__inner-wrap > .pagination { display: flex; gap: 0.75rem; margin-top: 1.5rem; padding-top: 0; border-top: 0; }
+.page__inner-wrap > .pagination { display: flex; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--b-hair); }
 .page__inner-wrap > .pagination::after { content: none; }
 .pagination--pager {
   float: none;
