@@ -317,7 +317,7 @@ div.highlighter-rouge pre, div.highlighter-rouge code { font-family: var(--b-mon
 .page__ko-link:hover { background: var(--b-ink); color: var(--b-on-ink); }
 
 /* Post footer: a labelled share row; each button shows its icon and name. */
-.page__inner-wrap > footer.page__meta { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--b-hair); }
+.page__inner-wrap > footer.page__meta { margin-top: 2.5rem; padding-top: 0; border-top: 0; }
 .page .page__inner-wrap .page__share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; float: none; width: auto; clear: both; margin: 0; padding: 0; border: 0; }
 .page__share-title { margin: 0 0.6rem 0 0; color: var(--b-ink); font-family: var(--b-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
 .page__share .btn, .page__share .btn:visited { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.55rem 0.95rem; border: 0; border-radius: 0; background: var(--b-tint); color: var(--b-ink); font-family: var(--b-sans); font-size: 0.88rem; font-weight: 500; letter-spacing: 0; line-height: 1.2; text-transform: none; }
