@@ -7,15 +7,15 @@ tags: [error]
 ---
 
 
-## 원인
-`@babel/compat-data`에 새로운 플러그인이 추가될 때 기존 `@babel/preset-env`의 버전과 충돌합니다.
+## Cause
+When a new plugin is added to `@babel/compat-data`, it conflicts with the installed version of `@babel/preset-env`.
 <br>
-`available-plugins.js` 파일에 정의되어 있지 않은 플러그인인 경우 에러를 던집니다.
+If a plugin is not defined in `available-plugins.js`, an error is thrown.
 
-## 해결
-1) package-lock.json과 node_modules를 제거합니다.
+## Solution
+1) Delete package-lock.json and node_modules.
 
-2) package.json에 연관성을 정의합니다.
+2) Pin the dependency in package.json.
 
 ```
   "resolutions": {
@@ -23,16 +23,16 @@ tags: [error]
   }
 ```
 
-3) npm 설치와 빌드를 실행합니다.
+3) Run npm install and build.
 
 ```
-npm inatall
+npm install
 npm run build
 ```
 
-* 해당코드는 Angular8에서 작성하였습니다.
+* This was written for Angular 8.
 
-### 참고 사이트
+### References
 - [stackoverflow/could-not-find-plugin-proposal-numeric-separator](https://stackoverflow.com/questions/60780664/could-not-find-plugin-proposal-numeric-separator)
 
 

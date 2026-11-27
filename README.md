@@ -1,1 +1,1 @@
-# 개발 중 얻은 정보 공유
+# Sharing what I learn while developing

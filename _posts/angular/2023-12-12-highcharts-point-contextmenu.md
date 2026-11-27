@@ -58,7 +58,7 @@ import * as Highcharts from 'highcharts';
 
 @Component({
   selector: 'app-contextmenu',
-  standalone: true, // standalone: true 추가
+  standalone: true, // add standalone: true
   template: `<div id="chart-container"></div>`,
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -78,11 +78,11 @@ export class ContextMenuComponent implements OnInit {
             const chart = e.target as Highcharts.Chart;
             for (const series of chart.series) {
               for (const point of series.points) {
-                // point.graphic?.element.addEventListener('contextmenu', ...) 와 동일
+                // same as point.graphic?.element.addEventListener('contextmenu', ...)
                 point.graphic?.on('contextmenu', (event: Event) => {
                   event.preventDefault();
                   console.log('Context menu on point:', { point });
-                  // 여기에 커스텀 메뉴 로직을 구현합니다.
+                  // Implement your custom menu logic here.
                   return false;
                 });
               }
@@ -97,13 +97,13 @@ export class ContextMenuComponent implements OnInit {
         categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
       },
       series: [{
-        type: 'line', // type 명시
+        type: 'line', // specify the type
         data: [29.9, 71.5, 106.4, 129.2, 144.0, 176.0, 135.6, 148.5, 216.4, 194.1, 95.6, 54.4],
       }],
       plotOptions: {
         series: {
           allowPointSelect: true,
-          // point.events.contextmenu는 기본적으로 지원되지 않음
+          // point.events.contextmenu is not supported by default
         },
       },
     });

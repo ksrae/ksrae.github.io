@@ -1,7 +1,7 @@
 /*
- * 로그인 없는 댓글 폼 (_includes/comments-providers/email-form.html)
- * - 댓글은 FormSubmit AJAX API로 블로그 주인 이메일에 전송된다. 페이지에 저장/표시하지 않는다.
- * - 입력한 이름은 localStorage 에 저장해 두고 다음 방문 때 미리 채운다.
+ * Login-free comment form (_includes/comments-providers/email-form.html)
+ * - Comments are emailed to the blog owner via the FormSubmit AJAX API. Nothing is stored or shown on the page.
+ * - The commenter's name is saved in localStorage and prefilled on the next visit.
  */
 (function () {
   'use strict';
@@ -35,7 +35,7 @@
     try {
       window.localStorage.setItem(NAME_KEY, name);
     } catch (e) {
-      /* 저장소를 쓸 수 없는 환경(사생활 보호 모드 등)에서는 저장만 건너뛴다. */
+      /* Storage may be unavailable (e.g. private browsing); just skip saving. */
     }
   }
 
@@ -60,9 +60,12 @@
     notice.hidden = false;
   }
 
+  var sending = false;
+
   function setBusy(busy) {
+    sending = busy;
     submitButton.disabled = busy;
-    submitButton.textContent = busy ? '전송 중...' : submitLabel;
+    submitButton.textContent = busy ? 'Sending...' : submitLabel;
     form.classList.toggle('mail-comment__form--busy', busy);
   }
 
@@ -78,17 +81,20 @@
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
+    if (sending) {
+      return;
+    }
 
     var name = nameInput.value.trim();
     var message = messageInput.value.trim();
 
     if (!message) {
-      showNotice('댓글 내용을 입력해 주세요.', 'error');
+      showNotice('Please write a comment.', 'error');
       messageInput.focus();
       return;
     }
     if (!name) {
-      showNotice('이름을 입력해 주세요.', 'error');
+      showNotice('Please enter your name.', 'error');
       nameInput.focus();
       return;
     }
@@ -98,10 +104,10 @@
     function onSent() {
       messageInput.value = '';
       autoGrow();
-      showNotice('댓글이 전달되었습니다. 감사합니다!', 'success');
+      showNotice('Thanks! Your comment has been sent.', 'success');
     }
 
-    /* 숨김 필드가 채워졌다면 봇으로 보고 보내지 않는다. */
+    /* If the hidden honeypot field is filled in, treat it as a bot and don't send. */
     if (honeyInput && honeyInput.value) {
       onSent();
       return;
@@ -120,7 +126,7 @@
         Accept: 'application/json'
       },
       body: JSON.stringify({
-        _subject: '[블로그 댓글] ' + pageTitle + ' - ' + name,
+        _subject: '[Blog comment] ' + pageTitle + ' - ' + name,
         _template: 'table',
         _captcha: 'false',
         _url: pageUrl,
@@ -147,9 +153,9 @@
       .catch(function (error) {
         setBusy(false);
         if (window.console) {
-          console.warn('[mail-comment] 전송 실패:', error);
+          console.warn('[mail-comment] send failed:', error);
         }
-        showNotice('전송에 실패했습니다. 잠시 후 다시 시도해 주세요.', 'error');
+        showNotice('Sorry, your comment could not be sent. Please try again in a moment.', 'error');
       });
   });
 })();

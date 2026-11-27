@@ -95,7 +95,7 @@ import { NgForOf } from '@angular/common';
 import { Directive, Input, inject } from '@angular/core';
 
 @Directive({
-  // ngFor와 함께 사용될 때만 활성화되도록 셀렉터 구성
+  // Selector only matches when used together with ngFor
   selector: '[ngFor][ngForTrackByField]',
   standalone: true,
 })
@@ -103,13 +103,13 @@ export class NgForTrackByFieldDirective<T extends Record<string, any>> {
   @Input('ngForTrackByField')
   public field!: keyof T;
 
-  // host 요소에 있는 NgForOf 인스턴스를 주입받습니다.
+  // Inject the NgForOf instance on the host element.
   private ngFor = inject(NgForOf<T>, { host: true });
 
   constructor() {
-    // NgForOf 디렉티브의 trackBy 함수를 동적으로 설정합니다.
+    // Set the NgForOf directive's trackBy function dynamically.
     this.ngFor.ngForTrackBy = (index: number, item: T) => {
-      // field가 지정되었다면 해당 프로퍼티 값을, 아니면 아이템 자체를 반환합니다.
+      // Return the given property if a field is set; otherwise return the item itself.
       return this.field ? item[this.field] : item;
     };
   }
