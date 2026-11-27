@@ -168,7 +168,7 @@ td { border-bottom-color: var(--b-hair); }
 /* ---- Sidebar ------------------------------------------------------------- */
 .sidebar { opacity: 1; }
 .sidebar > div:first-child { padding-top: 0.9rem; border-top: 3px solid var(--b-ink); }
-.sidebar .author__name { margin: 0 0 0.4rem; font-family: var(--b-display); font-size: 1.55rem; letter-spacing: -0.02em; }
+.sidebar .author__name { margin: 0 0 0.4rem; font-family: var(--b-display); font-size: 1.15rem; letter-spacing: -0.01em; }
 .sidebar .author__bio { margin: 0 0 1rem; color: var(--b-muted); font-size: 0.88rem; line-height: 1.5; }
 .author__urls li { color: var(--b-muted); font-family: var(--b-mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
 .author__urls a { margin-bottom: 0.15rem; color: var(--b-ink); font-family: var(--b-mono); font-size: 0.75rem; text-transform: uppercase; }
@@ -215,9 +215,9 @@ td { border-bottom-color: var(--b-hair); }
   border: 0;
   color: var(--b-ink);
   font-family: var(--b-display);
-  font-size: 2.6rem;
+  font-size: 1.7rem;
   font-weight: 500;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
   line-height: 1;
 }
 .archive { counter-reset: post; }
@@ -231,11 +231,11 @@ td { border-bottom-color: var(--b-hair); }
   left: 0;
   color: var(--b-accent);
   font-family: var(--b-display);
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 500;
 }
-.list__item .archive__item { padding: 1.25rem 0 1.4rem 3.6rem; }
-.archive__item-title { margin: 0 0 0.35rem; font-size: 1.45rem; line-height: 1.15; }
+.list__item .archive__item { padding: 1.25rem 0 1.4rem 3.2rem; }
+.archive__item-title { margin: 0 0 0.35rem; font-size: 1.25rem; line-height: 1.25; }
 .archive__subtitle + .list__item .archive__item-title { margin-top: 0; }
 .archive__item-title a, .archive__item-title a:visited { color: var(--b-ink); text-decoration: none; }
 .archive__item:hover .archive__item-title a { color: var(--b-accent); }
@@ -262,11 +262,10 @@ td { border-bottom-color: var(--b-hair); }
 /* ---- Single post --------------------------------------------------------- */
 .page__inner-wrap { margin-top: 0; }
 .page__inner-wrap > header { display: flow-root; padding-bottom: 1.4rem; border-bottom: 3px solid var(--b-ink); }
-.page__title { font-size: 3rem; line-height: 1.02; letter-spacing: -0.04em; }
+.page__title { font-size: 2.1rem; line-height: 1.15; letter-spacing: -0.025em; }
 .page__title + .page__meta { margin-top: 1rem; }
 .page__meta { color: var(--b-muted); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .page__content { color: var(--b-body); font-size: 1.02rem; line-height: 1.75; }
-.page__content > p:first-child { color: var(--b-ink); font-size: 1.18rem; line-height: 1.6; }
 .page__content h2 { margin-top: 2.2em; padding-top: 0.55em; padding-bottom: 0; border-top: 2px solid var(--b-ink); border-bottom: 0; font-size: 1.65rem; }
 .page__content h3 { font-size: 1.2rem; }
 .page__content li { font-style: normal; }
@@ -314,7 +313,7 @@ div.highlighter-rouge pre, div.highlighter-rouge code { font-family: var(--b-mon
 }
 .pagination--pager:visited { color: var(--b-accent); }
 .pagination--pager + .pagination--pager { border-left: 1px solid var(--b-ink); text-align: right; }
-.pagination--pager::after { content: attr(title); display: block; margin-top: 0.35rem; color: var(--b-ink); font-family: var(--b-display); font-size: 1.2rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; text-transform: none; }
+.pagination--pager::after { content: attr(title); display: block; margin-top: 0.35rem; color: var(--b-ink); font-family: var(--b-display); font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; text-transform: none; }
 .pagination--pager:hover { background: var(--b-tint); color: var(--b-accent); }
 
 /* Comment form: prefixed with .page__comments so it beats mail-comment.css, which loads later. */
@@ -339,11 +338,11 @@ div.highlighter-rouge pre, div.highlighter-rouge code { font-family: var(--b-mon
 
 /* ---- Category & tag pages (no sidebar) ----------------------------------- */
 #main > .archive:first-child { float: none; width: auto; max-width: 900px; margin: 0 auto 3rem; }
-#main > .archive:first-child > .page__title { margin-bottom: 1.2rem; font-size: 4rem; letter-spacing: -0.045em; text-transform: capitalize; }
+#main > .archive:first-child > .page__title { margin-bottom: 1.2rem; font-size: 2.4rem; letter-spacing: -0.03em; text-transform: capitalize; }
 #main > .archive:first-child > .page__title::before { content: "/"; margin-right: 0.15em; color: var(--b-accent); }
 .posts-list { margin: 0; padding: 0; border-top: 3px solid var(--b-ink); list-style: none; counter-reset: post; }
 .posts-list li { margin: 0; border-bottom: 1px solid var(--b-ink); counter-increment: post; }
-.posts-list h3 { display: flex; align-items: baseline; gap: 1.2rem; margin: 0; padding: 0.95rem 0; font-size: 1.2rem; line-height: 1.25; }
+.posts-list h3 { display: flex; align-items: baseline; gap: 1.2rem; margin: 0; padding: 0.95rem 0; font-size: 1.08rem; line-height: 1.3; }
 .posts-list h3::before { content: counter(post, decimal-leading-zero); flex: none; width: 2rem; color: var(--b-accent); font-size: 0.95rem; }
 .posts-list h3 a, .posts-list h3 a:visited { flex: 1 1 auto; color: var(--b-ink); text-decoration: none; }
 .posts-list h3 a:hover { color: var(--b-accent); }
@@ -356,7 +355,7 @@ div.highlighter-rouge pre, div.highlighter-rouge code { font-family: var(--b-mon
 .taxonomy__index strong { font-weight: 400; }
 .taxonomy__count { color: var(--b-accent); font-family: var(--b-mono); font-size: 0.8rem; }
 .taxonomy__section { border-bottom: 0 !important; }
-.taxonomy__section .archive__subtitle { font-size: 2.2rem; margin-bottom: 0.6rem; text-transform: capitalize; }
+.taxonomy__section .archive__subtitle { font-size: 1.5rem; margin-bottom: 0.6rem; text-transform: capitalize; }
 .back-to-top { color: var(--b-ink); font-family: var(--b-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
 
 /* ---- Year archive -------------------------------------------------------- */
@@ -371,7 +370,7 @@ table.blogcalendar tr:first-child th { color: var(--b-muted); letter-spacing: 0.
 table.blogcalendar th:first-child { color: var(--b-ink); font-family: var(--b-display); font-size: 0.95rem; font-weight: 500; text-align: left; }
 table.blogcalendar td a { display: block; background: var(--b-ink); color: var(--b-on-ink); text-decoration: none; }
 table.blogcalendar td a:hover { background: var(--b-accent); color: var(--b-on-accent); }
-.archive > h3:not(.archive__subtitle) { margin-top: 2.4rem; font-size: 3rem; letter-spacing: -0.04em; }
+.archive > h3:not(.archive__subtitle) { margin-top: 2.4rem; font-size: 1.9rem; letter-spacing: -0.025em; }
 .archive > h4:not(.archive__subtitle) { margin: 1.4rem 0 0.5rem; color: var(--b-accent); font-family: var(--b-mono); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; }
 .archive > table:not(.blogcalendar) { display: table; width: 100%; border-top: 2px solid var(--b-ink); }
 .archive > table:not(.blogcalendar) td { padding: 0.7rem 0.4rem 0.7rem 0; }
@@ -392,20 +391,19 @@ table.blogcalendar td a:hover { background: var(--b-accent); color: var(--b-on-a
   .masthead__inner-wrap { padding: 0.9rem 1rem; }
   .greedy-nav a.site-title { font-size: 0.88rem; }
   #main { margin-top: 1.75rem; padding-left: 1rem; padding-right: 1rem; }
-  .archive__subtitle { font-size: 2rem; }
-  .list__item::before { top: 1.3rem; font-size: 1.05rem; }
-  .list__item .archive__item { padding-left: 2.8rem; }
-  .archive__item-title { font-size: 1.25rem; }
-  .page__title { font-size: 2.15rem; }
-  .page__content > p:first-child { font-size: 1.08rem; }
+  .archive__subtitle { font-size: 1.45rem; }
+  .list__item::before { top: 1.3rem; font-size: 0.95rem; }
+  .list__item .archive__item { padding-left: 2.6rem; }
+  .archive__item-title { font-size: 1.12rem; }
+  .page__title { font-size: 1.65rem; }
   .page__content h2 { font-size: 1.4rem; }
   /* The theme hides share-button labels on phones expecting icons, but no icon font is loaded: keep the labels. */
   .page__share .btn span { position: static; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; }
   .page__share + .pagination { flex-direction: column; }
   .pagination--pager + .pagination--pager { border-left: 0; border-top: 1px solid var(--b-ink); text-align: left; }
-  #main > .archive:first-child > .page__title { font-size: 2.6rem; }
+  #main > .archive:first-child > .page__title { font-size: 1.9rem; }
   .posts-list h3 { gap: 0.8rem; font-size: 1.05rem; }
-  .taxonomy__section .archive__subtitle { font-size: 1.7rem; }
-  .archive > h3:not(.archive__subtitle) { font-size: 2.2rem; }
+  .taxonomy__section .archive__subtitle { font-size: 1.3rem; }
+  .archive > h3:not(.archive__subtitle) { font-size: 1.6rem; }
   .archive > table:not(.blogcalendar) td:first-child { width: 6.5rem; }
 }
