@@ -2,4 +2,20 @@
 
 <!-- insert favicons. use https://realfavicongenerator.net/ -->
 
+<script>
+  /* Apply the reader's saved light/dark choice before the page paints, so there is no flash.
+     With nothing saved the CSS follows the OS/browser setting. Toggle logic: assets/js/theme-toggle.js */
+  (function () {
+    try {
+      var theme = window.localStorage.getItem('ksrae-blog:theme');
+      if (theme === 'light' || theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+    } catch (e) {
+      /* Storage unavailable (private mode, blocked cookies): just follow the system theme. */
+    }
+  })();
+</script>
+<script src="{{ '/assets/js/theme-toggle.js' | relative_url }}" defer></script>
+
 <!-- end custom head snippets -->
