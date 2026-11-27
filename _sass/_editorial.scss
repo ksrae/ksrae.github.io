@@ -327,19 +327,19 @@ div.highlighter-rouge pre, div.highlighter-rouge code { font-family: var(--b-mon
 .page__share .btn span { position: static; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; }
 .page__related-title, .page__comments-title { color: var(--b-ink); font-family: var(--b-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
 
-.page__inner-wrap > .pagination { display: flex; gap: 1rem; margin-top: 1.75rem; padding-top: 0; border-top: 0; }
+.page__inner-wrap > .pagination { display: flex; gap: 0.75rem; margin-top: 1.5rem; padding-top: 0; border-top: 0; }
 .page__inner-wrap > .pagination::after { content: none; }
 .pagination--pager {
   float: none;
   flex: 1 1 0;
   width: auto;
   margin-left: 0 !important;
-  padding: 1.1rem 1.25rem 1.2rem;
+  padding: 0.7rem 1rem 0.75rem;
   border: 0;
   border-radius: 0 !important;
   background: var(--b-tint);
   color: var(--b-accent);
-  font-size: 0.7rem;
+  font-size: 0.62rem;
   font-weight: 400;
   letter-spacing: 0.14em;
   text-align: left;
@@ -347,7 +347,7 @@ div.highlighter-rouge pre, div.highlighter-rouge code { font-family: var(--b-mon
 }
 .pagination--pager:visited { color: var(--b-accent); }
 .pagination--pager + .pagination--pager { text-align: right; }
-.pagination--pager::after { content: attr(title); display: block; margin-top: 0.4rem; color: var(--b-ink); font-family: var(--b-display); font-size: 1.08rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.35; text-transform: none; }
+.pagination--pager::after { content: attr(title); display: block; margin-top: 0.2rem; color: var(--b-ink); font-family: var(--b-display); font-size: 0.9rem; font-weight: 500; letter-spacing: 0; line-height: 1.35; text-transform: none; }
 .pagination--pager:hover { background: var(--b-hair); color: var(--b-accent); }
 .pagination--pager:hover::after { color: var(--b-accent); }
 .pagination--pager.disabled { visibility: hidden; transition: none; }
@@ -434,7 +434,7 @@ table.blogcalendar td a:hover { background: var(--b-accent); color: var(--b-on-a
   .archive__item-title { font-size: 1.12rem; }
   .page__title { font-size: 1.65rem; }
   .page__content h2 { font-size: 1.4rem; }
-  .page__inner-wrap > .pagination { flex-direction: column; gap: 0.75rem; }
+  .page__inner-wrap > .pagination { flex-direction: column; gap: 0.5rem; }
   .page__ko-link { margin-left: 0; }
   .page__share-title { flex-basis: 100%; margin: 0 0 0.2rem; }
   .pagination--pager + .pagination--pager { text-align: left; }
