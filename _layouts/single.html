@@ -24,12 +24,36 @@ layout: default
     {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date: "%B %d, %Y" }}">{% endif %}
 
     <div class="page__inner-wrap">
+      {%- comment -%}
+        Korean version: most posts link it in the text as "[한국어(Korean) Page](url)".
+        Pull that link up into the header as a button and drop it (and its "## Link" heading) from the body.
+      {%- endcomment -%}
+      {%- assign post_body = content -%}
+      {%- assign ko_href = "" -%}
+      {%- assign ko_label = ">한국어(Korean) Page</a>" -%}
+      {%- if content contains ko_label -%}
+        {%- assign ko_href = content | split: ko_label | first | split: 'href="' | last | split: '"' | first -%}
+        {%- capture ko_anchor -%}<a href="{{ ko_href }}">한국어(Korean) Page</a>{%- endcapture -%}
+        {%- capture ko_para_br -%}<p>{{ ko_anchor }}
+<br /></p>{%- endcapture -%}
+        {%- capture ko_para -%}<p>{{ ko_anchor }}</p>{%- endcapture -%}
+        {%- assign post_body = post_body | replace: ko_para_br, "" | replace: ko_para, "" | replace: '<h2 id="link">Link</h2>', "" -%}
+      {%- endif %}
+
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
           {% if page.title %}<h1 id="page-title" class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
-          {% if page.read_time %}
-            <p class="page__meta"><i class="far fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
-          {% endif %}
+          <div class="page__header-meta">
+            {% if page.read_time %}
+              <p class="page__meta"><i class="far fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
+            {% endif %}
+            {% if site.tag_archive.type and page.tags[0] %}
+              {% include tag-list.html %}
+            {% endif %}
+            {% if ko_href != "" %}
+              <a class="page__ko-link" href="{{ ko_href }}" lang="ko" hreflang="ko">한국어로 읽기</a>
+            {% endif %}
+          </div>
         </header>
       {% endunless %}
 
@@ -42,20 +66,16 @@ layout: default
             </nav>
           </aside>
         {% endif %}
-        {{ content }}
+        {{ post_body }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 
-      <footer class="page__meta">
-        {% if site.data.ui-text[site.locale].meta_label %}
-          <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>
-        {% endif %}
-        {% comment %} One row: tags on the left, share icons on the right (categories and the date were dropped). {% endcomment %}
-        {% if site.tag_archive.type and page.tags[0] %}
-          {% include tag-list.html %}
-        {% endif %}
-        {% if page.share %}{% include social-share.html %}{% endif %}
-      </footer>
+      {% comment %} Tags moved up into the header; the footer only holds the share buttons. {% endcomment %}
+      {% if page.share %}
+        <footer class="page__meta">
+          {% include social-share.html %}
+        </footer>
+      {% endif %}
 
       {% include post_pagination.html %}
     </div>

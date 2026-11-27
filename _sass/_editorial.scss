@@ -304,19 +304,27 @@ div.highlighter-rouge, figure.highlight {
 div.highlighter-rouge > pre, div.highlighter-rouge pre.highlight { padding: 1.2em 1.4em; }
 div.highlighter-rouge pre, div.highlighter-rouge code { font-family: var(--b-mono); }
 
-/* Post footer: one row with #tag chips on the left and share icons on the right,
-   then prev/next as two soft cards. Labels ("Tags:", "Share on") stay for screen readers only. */
-.page__inner-wrap > footer.page__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--b-hair); }
-.page__inner-wrap > footer.page__meta p { margin: 0; }
-.page__taxonomy strong, .page__share-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.page__taxonomy-item, .page__taxonomy-item:visited { display: inline-block; margin: 0.2rem 0.45rem 0.2rem 0; padding: 0.35rem 0.7rem; border: 0; border-radius: 0; background: var(--b-tint); color: var(--b-ink); font-family: var(--b-mono); font-size: 0.82rem; letter-spacing: 0.02em; line-height: 1.4; text-decoration: none; text-transform: none; }
+/* Post header meta row: reading time, #tag chips and a "read in Korean" button (see _layouts/single.html). */
+.page__header-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1.1rem; }
+.page .page__inner-wrap .page__header-meta .page__meta { float: none; width: auto; margin: 0; }
+.page__header-meta .page__taxonomy { margin: 0; }
+.page__taxonomy strong { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.page__taxonomy-item, .page__taxonomy-item:visited { display: inline-block; margin: 0.15rem 0.4rem 0.15rem 0; padding: 0.3rem 0.65rem; border: 0; border-radius: 0; background: var(--b-tint); color: var(--b-ink); font-family: var(--b-mono); font-size: 0.8rem; letter-spacing: 0.02em; line-height: 1.4; text-decoration: none; text-transform: none; }
 .page__taxonomy-item::before { content: "#"; color: var(--b-accent); }
 .page__taxonomy-item:hover { background: var(--b-ink); color: var(--b-on-ink); text-decoration: none; }
-.page .page__inner-wrap .page__share { display: flex; align-items: center; gap: 0.25rem; float: none; width: auto; clear: none; margin: 0 0 0 auto; padding: 0; border: 0; }
-.page__share .btn, .page__share .btn:visited { display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--b-ink); line-height: 1; }
-.page__share .btn:hover { background: var(--b-tint); color: var(--b-accent); }
-.page__share .share-icon { display: block; width: 1.2rem; height: 1.2rem; }
-.page__share .btn span { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.page__ko-link, .page__ko-link:visited { display: inline-flex; align-items: center; gap: 0.45rem; margin-left: auto; padding: 0.5rem 0.95rem; background: var(--b-accent); color: var(--b-on-accent); font-family: var(--b-sans); font-size: 0.9rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
+.page__ko-link::after { content: "\2192"; }
+.page__ko-link:hover { background: var(--b-ink); color: var(--b-on-ink); }
+
+/* Post footer: a labelled share row; each button shows its icon and name. */
+.page__inner-wrap > footer.page__meta { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--b-hair); }
+.page .page__inner-wrap .page__share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; float: none; width: auto; clear: both; margin: 0; padding: 0; border: 0; }
+.page__share-title { margin: 0 0.6rem 0 0; color: var(--b-ink); font-family: var(--b-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
+.page__share .btn, .page__share .btn:visited { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.55rem 0.95rem; border: 0; border-radius: 0; background: var(--b-tint); color: var(--b-ink); font-family: var(--b-sans); font-size: 0.88rem; font-weight: 500; letter-spacing: 0; line-height: 1.2; text-transform: none; }
+.page__share .btn:hover { background: var(--b-ink); color: var(--b-on-ink); }
+.page__share .share-icon { display: block; flex: none; width: 1.1rem; height: 1.1rem; }
+/* The theme hides these labels on phones (it expected icon fonts); keep them. */
+.page__share .btn span { position: static; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; }
 .page__related-title, .page__comments-title { color: var(--b-ink); font-family: var(--b-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
 
 .page__inner-wrap > .pagination { display: flex; gap: 1rem; margin-top: 1.75rem; padding-top: 0; border-top: 0; }
@@ -343,11 +351,6 @@ div.highlighter-rouge pre, div.highlighter-rouge code { font-family: var(--b-mon
 .pagination--pager:hover { background: var(--b-hair); color: var(--b-accent); }
 .pagination--pager:hover::after { color: var(--b-accent); }
 .pagination--pager.disabled { visibility: hidden; transition: none; }
-
-/* "## Link" at the end of most posts only holds the Korean-version link: show it as a small note, not a section. */
-.page__content h2#link { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.page__content h2#link + p { margin: 2.5rem 0 0; font-size: 0.92rem; }
-.page__content h2#link + p a::after { content: " \2192"; }
 
 /* Comment form: prefixed with .page__comments so it beats mail-comment.css, which loads later. */
 .page__comments-title { margin-top: 2.75rem; padding-top: 1.5rem; border-top: 1px solid var(--b-hair); }
@@ -432,6 +435,8 @@ table.blogcalendar td a:hover { background: var(--b-accent); color: var(--b-on-a
   .page__title { font-size: 1.65rem; }
   .page__content h2 { font-size: 1.4rem; }
   .page__inner-wrap > .pagination { flex-direction: column; gap: 0.75rem; }
+  .page__ko-link { margin-left: 0; }
+  .page__share-title { flex-basis: 100%; margin: 0 0 0.2rem; }
   .pagination--pager + .pagination--pager { text-align: left; }
   .pagination--pager.disabled { display: none; }
   #main > .archive:first-child > .page__title { font-size: 1.9rem; }
