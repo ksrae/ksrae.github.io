@@ -50,13 +50,12 @@ layout: default
         {% if site.data.ui-text[site.locale].meta_label %}
           <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>
         {% endif %}
-        {% comment %} Only tags here: categories and the date were dropped to keep the post footer short. {% endcomment %}
+        {% comment %} One row: tags on the left, share icons on the right (categories and the date were dropped). {% endcomment %}
         {% if site.tag_archive.type and page.tags[0] %}
           {% include tag-list.html %}
         {% endif %}
+        {% if page.share %}{% include social-share.html %}{% endif %}
       </footer>
-
-      {% if page.share %}{% include social-share.html %}{% endif %}
 
       {% include post_pagination.html %}
     </div>
