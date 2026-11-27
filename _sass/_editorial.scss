@@ -285,6 +285,9 @@ td { border-bottom-color: var(--b-hair); }
 .page__content > p:first-child { margin-top: 1.4rem; color: var(--b-ink); font-size: 1rem; line-height: 1.7; }
 .page__content h2 { margin-top: 2.2em; padding-top: 0.55em; padding-bottom: 0; border-top: 2px solid var(--b-ink); border-bottom: 0; font-size: 1.65rem; }
 .page__content h3 { font-size: 1.2rem; }
+/* Never stack two rules: a markdown "---" right before a section heading keeps its line and the heading drops its own;
+   a post that opens with a heading sits under the header rule without a second one. */
+.page__content hr + h2, .page__content > h2:first-child { margin-top: 1.2em; padding-top: 0; border-top: 0; }
 .page__content li { font-style: normal; }
 .page__content a, .page__content a:visited { color: var(--b-link); text-decoration: underline; text-decoration-color: var(--b-link-line); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .page__content a:hover { color: var(--b-link-hover); text-decoration-color: currentColor; }
@@ -317,8 +320,9 @@ div.highlighter-rouge pre, div.highlighter-rouge code { font-family: var(--b-mon
 .page__ko-link:hover { background: var(--b-ink); color: var(--b-on-ink); }
 
 /* Post footer: a labelled share row; each button shows its icon and name. */
+/* Share closes the article: right-aligned under the text, with the one divider below it. */
 .page__inner-wrap > footer.page__meta { margin-top: 2.5rem; padding-top: 0; border-top: 0; }
-.page .page__inner-wrap .page__share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; float: none; width: auto; clear: both; margin: 0; padding: 0; border: 0; }
+.page .page__inner-wrap .page__share { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem; float: none; width: auto; clear: both; margin: 0; padding: 0; border: 0; }
 .page__share-title { margin: 0 0.6rem 0 0; color: var(--b-ink); font-family: var(--b-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
 .page__share .btn, .page__share .btn:visited { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.55rem 0.95rem; border: 0; border-radius: 0; background: var(--b-tint); color: var(--b-ink); font-family: var(--b-sans); font-size: 0.88rem; font-weight: 500; letter-spacing: 0; line-height: 1.2; text-transform: none; }
 .page__share .btn:hover { background: var(--b-ink); color: var(--b-on-ink); }
@@ -437,6 +441,7 @@ table.blogcalendar td a:hover { background: var(--b-accent); color: var(--b-on-a
   .page__inner-wrap > .pagination { flex-direction: column; gap: 0.5rem; }
   .page__ko-link { margin-left: 0; }
   .page__share-title { flex-basis: 100%; margin: 0 0 0.2rem; }
+  .page .page__inner-wrap .page__share { justify-content: flex-start; }
   .pagination--pager + .pagination--pager { text-align: left; }
   .pagination--pager.disabled { display: none; }
   #main > .archive:first-child > .page__title { font-size: 1.9rem; }
