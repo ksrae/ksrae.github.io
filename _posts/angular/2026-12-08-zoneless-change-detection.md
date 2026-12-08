@@ -1,5 +1,5 @@
 ---
-title: Zone.js Hijacked Your Browser for 8 Years. Here's What Replaced It.
+title: Zone.js What Replaced It.
 date: 2026-11-27 12:00:00 +0900
 comments: true
 categories: angular
