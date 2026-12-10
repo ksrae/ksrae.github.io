@@ -1,6 +1,6 @@
 ---
 title: Zone.js It's Time to Be Replaced.
-date: 2026-11-27 12:00:00 +0900
+date: 2026-12-08 12:00:00 +0900
 comments: true
 categories: angular
 tags: [zoneless, changedetection, ngzone, signal]
