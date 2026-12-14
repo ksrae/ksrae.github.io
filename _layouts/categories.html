@@ -17,7 +17,7 @@ layout: archive
       {% if category[1].size == i %}
         <li>
           <a href="/categories/{{ category[0] | slugify }}">
-            <strong>{% include category-label.html key=category[0] %}</strong> <span class="taxonomy__count">{{ i }}</span>
+            <strong>{% include category-label.html key=category.first %}</strong> <span class="taxonomy__count">{{ i }}</span>
           </a>
         </li>
       {% endif %}
@@ -29,7 +29,7 @@ layout: archive
   {% for category in site.categories %}
     {% if category[1].size == i %}
       <section id="{{ category[0] | slugify | downcase }}" class="taxonomy__section">
-        <h2 class="archive__subtitle">{% include category-label.html key=category[0] %}</h2>
+        <h2 class="archive__subtitle">{% include category-label.html key=category.first %}</h2>
         <div class="entries-{{ page.entries_layout | default: 'list' }}">
           {% for post in category.last %}
             {% include archive-single.html type=page.entries_layout %}
