@@ -1,4 +1,5 @@
 ---
 layout: category
-title: javascript
+category: javascript
+title: JavaScript
 ---

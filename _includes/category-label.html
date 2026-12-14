@@ -1,0 +1,2 @@
+{%- assign category_page = site.pages | where: "category", include.key | first -%}
+{{- category_page.title | default: include.key | escape -}}

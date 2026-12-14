@@ -8,7 +8,7 @@ tags: [ssg]
 
 ## 1. Overview
 
-The JAMstack is a modern web development architecture, similar to terms like 'LAMP Stack (Linux, Apache, MySQL, PHP)' or 'MEAN Stack (MongoDB, ExpressJS, AngularJS, NodeJS)', that describes a collection of essential elements for building modern web applications.
+The JAMstack is a modern web development architecture, similar to terms like 'LAMP Stack (Linux, Apache, MySQL, PHP)' or 'MEAN Stack{% comment %} (MongoDB, ExpressJS, AngularJS, NodeJS){% endcomment %}', that describes a collection of essential elements for building modern web applications.
 
 Introduced by Netlify in 2018, the JAMstack aims to minimize server requests, enhancing performance and security. The acronym stands for Javascript, APIs, and Markup. It aligns with many aspects of Single Page Applications (SPAs) but includes additional functionalities.
 

@@ -180,6 +180,10 @@ exclude:
   - assets/js/plugins
   - assets/js/_main.js
   - assets/js/vendor
+  # Keep the archived MongoDB category and its unused tag pages out of the site.
+  - categories/mongodb.md
+  - tags/query.md
+  - tags/replace.md
   - Capfile
   - CHANGELOG
   - config
